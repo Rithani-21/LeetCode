@@ -1,8 +1,6 @@
-# Write your MySQL query statement below
-SELECT e.name FROM Employee e
-WHERE id IN(
-    SELECT managerID
-    FROM Employee
-    GROUP BY managerID
-    HAVING COUNT(*) >=5
-);
+SELECT e.name
+FROM Employee e
+JOIN Employee r
+    ON e.id = r.managerId
+GROUP BY e.id, e.name
+HAVING COUNT(*) >= 5;
